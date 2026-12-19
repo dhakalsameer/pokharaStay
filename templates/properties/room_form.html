@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-4">{% if form.instance.pk %}Edit{% else %}Add{% endif %} room</h1>
+<form method="post" class="col-md-6">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn btn-primary" type="submit">Save</button>
+  <a class="btn btn-link" href="{% url 'properties:room_list' %}">Cancel</a>
+</form>
+<script>
+const hotelSelect = document.getElementById('id_hotel');
+const typeSelect = document.getElementById('id_room_type');
+async function updateTypes() {
+  if (!hotelSelect || !typeSelect) return;
+  const response = await fetch('/api/v1/room-types/?hotel=' + hotelSelect.value + '&page_size=50');
+  if (!response.ok) return;
+  const data = await response.json();
+  const current = typeSelect.value;
+  typeSelect.innerHTML = '';
+  (data.results || []).forEach(function (type) {
+    const option = document.createElement('option');
+    option.value = type.id;
+    option.textContent = type.name;
+    typeSelect.appendChild(option);
+  });
+  if (current) typeSelect.value = current;
+}
+if (hotelSelect) hotelSelect.addEventListener('change', updateTypes);
+</script>
+{% endblock %}

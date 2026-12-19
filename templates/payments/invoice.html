@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="no-print mb-3"><button class="btn btn-primary" onclick="window.print()">Print / save as PDF</button></div>
+<div class="card"><div class="card-body">
+  <div class="d-flex justify-content-between">
+    <div><h1 class="h3">INVOICE</h1><p class="mb-0">{{ invoice.invoice_number }}</p></div>
+    <div class="text-end"><strong>{{ booking.hotel.name }}</strong><br>{{ booking.hotel.address }}, {{ booking.hotel.city }}<br>{{ booking.hotel.phone }}</div>
+  </div>
+  <hr>
+  <p>Booking: {{ booking.reference }} · Guest: {% for guest in booking.guests.all %}{{ guest.first_name }} {{ guest.last_name }}{% endfor %}</p>
+  <p>Stay: {{ booking.check_in }} to {{ booking.check_out }} ({{ booking.nights }} nights)</p>
+  <table class="table mt-4">
+    <thead><tr><th>Description</th><th class="text-end">Amount</th></tr></thead>
+    <tbody>
+      <tr><td>{{ booking.room.room_type.name }} — {{ booking.nights }} nights</td><td class="text-end">Rs. {{ invoice.subtotal }}</td></tr>
+      <tr><td>Discount</td><td class="text-end">Rs. {{ invoice.discount }}</td></tr>
+      <tr><td>Tax</td><td class="text-end">Rs. {{ invoice.tax }}</td></tr>
+      <tr class="table-primary"><th>Total</th><th class="text-end">Rs. {{ invoice.total }}</th></tr>
+    </tbody>
+  </table>
+  <p>Paid: Rs. {{ booking.total_paid }} · Balance: Rs. {{ booking.balance }}</p>
+  <p class="small text-muted">Issued {{ invoice.issued_at|date:"Y-m-d H:i" }}{% if invoice.notes %} · {{ invoice.notes }}{% endif %}</p>
+</div></div>
+{% endblock %}

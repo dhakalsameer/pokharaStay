@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Search rooms · PokharaStay{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Find a room in Pokhara</h1>
+<form method="get" class="row g-2 mb-4">
+  <div class="col-md-3">{{ form.city }}<label class="form-label small">City or area</label></div>
+  <div class="col-md-3">{{ form.hotel }}<label class="form-label small">Property name</label></div>
+  <div class="col-md-2">{{ form.check_in }}<label class="form-label small">Check in</label></div>
+  <div class="col-md-2">{{ form.check_out }}<label class="form-label small">Check out</label></div>
+  <div class="col-md-1">{{ form.guests }}<label class="form-label small">Guests</label></div>
+  <div class="col-md-1 align-self-end"><button class="btn btn-primary w-100" type="submit">Search</button></div>
+  {% if form.errors %}<div class="col-12 text-danger mt-2">{{ form.errors }}</div>{% endif %}
+</form>
+{% if searched %}
+  {% for hotel, rooms in results %}
+    <div class="card mb-4"><div class="card-body">
+      <h2 class="h5"><a href="{{ hotel.get_absolute_url }}">{{ hotel.name }}</a> <small class="text-muted">{{ hotel.city }}</small></h2>
+      <table class="table mb-0"><thead><tr><th>Room</th><th>Type</th><th>Price/night</th><th></th></tr></thead><tbody>
+      {% for room in rooms %}
+        <tr><td>{{ room.room_number }}</td><td>{{ room.room_type.name }} ({{ room.room_type.capacity }} guests)</td>
+        <td>Rs. {{ room.price }}</td>
+        <td><a class="btn btn-sm btn-primary" href="{% url 'bookings:create' room.pk %}?check_in={{ form.data.check_in }}&check_out={{ form.data.check_out }}">Book</a></td></tr>
+      {% endfor %}
+      </tbody></table>
+    </div></div>
+  {% empty %}
+    <div class="alert alert-info">No rooms are available for those dates.</div>
+  {% endfor %}
+{% endif %}
+{% endblock %}

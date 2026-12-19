@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3">Delete {{ hotel.name }}?</h1>
+<p>This action cannot be undone.</p>
+<form method="post">
+  {% csrf_token %}
+  <button class="btn btn-danger" type="submit">Delete</button>
+  <a class="btn btn-link" href="{{ hotel.get_absolute_url }}">Cancel</a>
+</form>
+{% endblock %}

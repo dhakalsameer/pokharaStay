@@ -1,0 +1,50 @@
+{% extends "accounts/auth_base.html" %}
+{% block title %}Login{% endblock %}
+
+{% block auth_card %}
+<div class="auth-card-heading">
+  <span class="auth-kicker dark">Welcome back</span>
+  <h2>Login to PokharaStay</h2>
+  <p>Pick up where your front desk, property or booking left off.</p>
+</div>
+
+{% if form.non_field_errors %}
+  <div class="auth-nonfield">
+    {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+  </div>
+{% endif %}
+
+<form method="post" class="auth-form">
+  {% csrf_token %}
+  {{ form.next }}
+
+  <div class="auth-field">
+    <label class="form-label" for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+    {{ form.username }}
+    {% for error in form.username.errors %}<div class="errorlist">{{ error }}</div>{% endfor %}
+  </div>
+
+  <div class="auth-field">
+    <label class="form-label" for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+    {{ form.password }}
+    {% for error in form.password.errors %}<div class="errorlist">{{ error }}</div>{% endfor %}
+  </div>
+
+  <button class="btn auth-submit w-100" type="submit">Login</button>
+</form>
+
+<div class="auth-divider"><span>quick access</span></div>
+
+<div class="auth-links">
+  <a href="{% url 'accounts:password_reset' %}">Forgot password?</a>
+  <span>·</span>
+  <a href="{% url 'accounts:register' %}">Create an account</a>
+</div>
+
+<div class="auth-demo">
+  <div class="auth-demo-head"><strong>Need demo access?</strong><span>generated locally</span></div>
+  <p class="small text-muted mb-0 mt-2">Run <code>python manage.py seed_demo</code>. Demo sign-in credentials are generated at runtime and printed once in your terminal; no credential value is stored in this repository.</p>
+</div>
+{% endblock %}
+
+{% block auth_foot %}<a href="/">← Back to PokharaStay</a>{% endblock %}

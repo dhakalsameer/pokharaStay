@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-4">Book room {{ room.room_number }} at {{ room.hotel.name }}</h1>
+<div class="row"><div class="col-md-7">
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+    <button class="btn btn-primary" type="submit">Confirm booking</button>
+  </form>
+</div>
+<div class="col-md-5">
+  <div class="card"><div class="card-body">
+    <h2 class="h5">Room details</h2>
+    <p>Type: {{ room.room_type.name }}</p>
+    <p>Price per night: Rs. {{ room.price }}</p>
+    <p>Capacity: {{ room.room_type.capacity }} guests</p>
+    <p class="text-muted small">Check-out day is free for the next guest. Cancellations release the room immediately.</p>
+  </div></div>
+</div></div>
+{% endblock %}

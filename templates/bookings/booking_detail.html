@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start">
+  <h1 class="h3">Booking {{ booking.reference }}</h1>
+  <span class="badge bg-info text-dark">{{ booking.get_status_display }}</span>
+</div>
+<div class="row mt-3"><div class="col-md-7">
+  <div class="card mb-3"><div class="card-body">
+    <h2 class="h5">Stay details</h2>
+    <p>{{ booking.hotel.name }} — room {{ booking.room.room_number }} ({{ booking.room.room_type.name }})</p>
+    <p>Check-in: {{ booking.check_in }} · Check-out: {{ booking.check_out }} · {{ booking.nights }} nights</p>
+    <p>Guests: {{ booking.adults }} adults, {{ booking.children }} children</p>
+    <p>Total: Rs. {{ booking.total_amount }} · Paid: Rs. {{ booking.total_paid }} · Balance: Rs. {{ booking.balance }}</p>
+    {% if booking.special_requests %}<p>Requests: {{ booking.special_requests }}</p>{% endif %}
+  </div></div>
+  <div class="card mb-3"><div class="card-body">
+    <h2 class="h5">Guests</h2>
+    {% for guest in booking.guests.all %}<p>{{ guest.first_name }} {{ guest.last_name }} {% if guest.is_primary %}<span class="badge bg-secondary">Primary</span>{% endif %}<br><small>{{ guest.email }} · {{ guest.phone }}</small></p>{% endfor %}
+  </div></div>
+  <div class="card mb-3"><div class="card-body">
+    <h2 class="h5">Payments</h2>
+    {% for payment in booking.payments.all %}<p>{{ payment.created_at|date }} — Rs. {{ payment.amount }} ({{ payment.get_status_display }}, {{ payment.get_method_display }})</p>{% empty %}<p>No payments recorded.</p>{% endfor %}
+  </div></div>
+</div>
+<div class="col-md-5 no-print">
+  <div class="d-grid gap-2">
+    <a class="btn btn-outline-primary" href="{% url 'bookings:confirmation' booking.pk %}">View confirmation</a>
+    <a class="btn btn-outline-secondary" href="{% url 'payments:invoice' booking.pk %}">Generate invoice</a>
+    {% if user.is_property_user %}<a class="btn btn-primary" href="{% url 'payments:create' booking.pk %}">Record payment</a>{% endif %}
+    {% if booking.is_active %}
+      <form method="post" action="{% url 'bookings:cancel' booking.pk %}" onsubmit="return confirm('Cancel this booking?')">
+        {% csrf_token %}
+        <button class="btn btn-outline-danger w-100" type="submit">Cancel booking</button>
+      </form>
+    {% endif %}
+  </div>
+</div></div>
+{% endblock %}

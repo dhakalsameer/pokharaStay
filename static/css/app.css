@@ -1,0 +1,5 @@
+body { min-height: 100vh; }
+.card-img-top { height: 200px; object-fit: cover; }
+form p label { font-weight: 600; margin-top: .5rem; }
+.stat-card { border-left: 4px solid #0d6efd; }
+@media print { nav, .no-print { display: none !important; } }

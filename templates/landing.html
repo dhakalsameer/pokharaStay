@@ -1,0 +1,338 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PokharaStay — Hotel & Homestay Management in Pokhara</title>
+  <meta name="description" content="Manage Pokhara hotels and homestays: rooms, reservations, guests, payments and availability by date.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="{% static 'css/landing.css' %}" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg nav-landing py-3">
+  <div class="container">
+    <a class="navbar-brand brand-mark text-white" href="/">
+      <span class="brand-dot"></span>
+      <div>PokharaStay<span>Hotel &amp; homestay management</span></div>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#landingNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="landingNav">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link text-white-50" href="#why">Why PokharaStay</a></li>
+        <li class="nav-item"><a class="nav-link text-white-50" href="#how">How it works</a></li>
+        <li class="nav-item"><a class="nav-link text-white-50" href="#roles">For every role</a></li>
+      </ul>
+      <div class="d-flex gap-2 align-items-center">
+        {% if user.is_authenticated %}
+          <a class="btn btn-outline-teal" href="{% url 'dashboard:home' %}">Open dashboard</a>
+        {% else %}
+          <a class="btn btn-outline-teal" href="{% url 'accounts:login' %}">Login</a>
+          <a class="btn btn-saffron" href="{% url 'accounts:register' %}">Get started</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-art"></div>
+  <div class="hero-shade"></div>
+  <div class="container hero-inner">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="hero-badge">Made in Pokhara, for Pokhara</span>
+        <h1 class="mt-3">Your Lakeside stay,<br><em>run from one calm place.</em></h1>
+        <p class="hero-sub mt-3">
+          Rooms, reservations, guests and payments for hotels and homestays around Fewa Lake —
+          without the notebook, the spreadsheet, or the awkward double booking.
+        </p>
+        <div class="hero-meta">
+          <div>Fewa Lake</div>
+          <div>Lakeside</div>
+          <div>Sarangkot sunrise</div>
+          <div>Annapurna views</div>
+        </div>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a class="btn btn-saffron btn-lg" href="{% url 'bookings:search' %}">Check availability</a>
+          <a class="btn btn-outline-teal btn-lg" href="#roles">See how it helps</a>
+        </div>
+      </div>
+      <div class="col-lg-5 offset-lg-1">
+        <div class="search-card">
+          <h2>Find a room in Pokhara</h2>
+          <p class="text-muted small mb-4">Real availability by date. No double bookings, ever.</p>
+          <form method="get" action="{% url 'bookings:search' %}">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label" for="hero-city">City or area</label>
+                <input class="form-control" id="hero-city" name="city" value="Pokhara" placeholder="Pokhara, Lakeside, Fewa Marg...">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="hero-hotel">Property name <span class="text-muted fw-normal">(optional)</span></label>
+                <input class="form-control" id="hero-hotel" name="hotel" placeholder="Lakeside Hotel Pokhara">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="hero-checkin">Check in</label>
+                <input class="form-control" type="date" id="hero-checkin" name="check_in" value="{{ dates.check_in|date:'Y-m-d' }}" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="hero-checkout">Check out</label>
+                <input class="form-control" type="date" id="hero-checkout" name="check_out" value="{{ dates.check_out|date:'Y-m-d' }}" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="hero-guests">Guests</label>
+                <select class="form-select" id="hero-guests" name="guests">
+                  <option value="1">1 guest</option>
+                  <option value="2" selected>2 guests</option>
+                  <option value="3">3 guests</option>
+                  <option value="4">4 guests</option>
+                  <option value="5">5 guests</option>
+                  <option value="6">6 guests</option>
+                </select>
+              </div>
+              <div class="col-12 d-grid">
+                <button class="btn btn-saffron btn-lg" type="submit">Search available rooms</button>
+              </div>
+            </div>
+          </form>
+          <p class="search-note mb-0">Check-out day stays free for the next guest. Cancellations release the room immediately.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="trust-strip py-3">
+  <div class="container d-flex flex-wrap justify-content-center justify-content-lg-between gap-3">
+    <span class="trust-chip"><span class="brand-dot"></span> Built for Lakeside hotels</span>
+    <span class="trust-chip"><span class="brand-dot"></span> Homestays &amp; family rooms</span>
+    <span class="trust-chip"><span class="brand-dot"></span> Peak-season ready</span>
+    <span class="trust-chip"><span class="brand-dot"></span> Cash, eSewa &amp; Khalti records</span>
+  </div>
+</div>
+
+<section class="section" id="why">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="kicker">Why PokharaStay</span>
+      <h2 class="mt-2">Built around how Pokhara stays actually work</h2>
+      <p class="lead-local mx-auto" style="max-width: 760px">
+        A guest walks in after the lakeside boat ride. A family wants a room with a view for three nights.
+        The owner is upstairs. This app keeps all of them on the same page.
+      </p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card card"><div class="card-body">
+          <div class="icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg>
+          </div>
+          <h3 class="h6 fw-bold">Walk-ins, handled</h3>
+          <p class="text-muted small mb-0">Reception records a guest and dates in seconds. The room is locked while the dates are checked.</p>
+        </div></div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card card"><div class="card-body">
+          <div class="icon-box warm">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
+          </div>
+          <h3 class="h6 fw-bold">Season, visible</h3>
+          <p class="text-muted small mb-0">See occupancy, revenue and the next check-ins and check-outs for Dashain, New Year and spring.</p>
+        </div></div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card card"><div class="card-body">
+          <div class="icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10M9 20v-6h6v6"/></svg>
+          </div>
+          <h3 class="h6 fw-bold">Homestays welcome</h3>
+          <p class="text-muted small mb-0">Room types, capacity and prices per property — from a single room to a whole family floor.</p>
+        </div></div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card card"><div class="card-body">
+          <div class="icon-box warm">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 5 3.4 8.2 8 9 4.6-.8 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h3 class="h6 fw-bold">No double bookings</h3>
+          <p class="text-muted small mb-0">Two guests, one room, same dates? Only one confirmation is possible — even at the database level.</p>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="how">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <span class="kicker">How it works</span>
+        <h2 class="mt-2">From empty room to happy guest</h2>
+        <div class="mt-4">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h3 class="h6 fw-bold mb-1">Add your property</h3>
+            <p class="text-muted small mb-0">Hotel or homestay, address in Pokhara, contact details and a photo.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h3 class="h6 fw-bold mb-1">Set up rooms and prices</h3>
+            <p class="text-muted small mb-0">Create room types, add room numbers, capacity and nightly rates.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <h3 class="h6 fw-bold mb-1">Guests search by date</h3>
+            <p class="text-muted small mb-0">Availability comes from real bookings, so dates shown are dates you can sell.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <h3 class="h6 fw-bold mb-1">Confirm, pay, print</h3>
+            <p class="text-muted small mb-0">Confirmation slip, cash/eSewa/Khalti payment record and invoice in one place.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="stack-card">
+          <span class="kicker">A morning at Lakeside</span>
+          <h3 class="h5 fw-bold mt-1 mb-3">Everything in one timeline</h3>
+          <div class="stack-row">
+            <div class="icon-box mb-0" style="width:38px;height:38px;flex:0 0 38px">08:40</div>
+            <div><b>Check-outs</b><span class="text-muted small">Room 201 is free for the next arrival.</span></div>
+          </div>
+          <div class="stack-row">
+            <div class="icon-box mb-0" style="width:38px;height:38px;flex:0 0 38px">10:15</div>
+            <div><b>Walk-in booking</b><span class="text-muted small">Two nights in a Deluxe Lake View, Rs. 13,000.</span></div>
+          </div>
+          <div class="stack-row">
+            <div class="icon-box mb-0 warm" style="width:38px;height:38px;flex:0 0 38px">12:05</div>
+            <div><b>Payment recorded</b><span class="text-muted small">Cash, completed, invoice generated.</span></div>
+          </div>
+          <div class="stack-row">
+            <div class="icon-box mb-0" style="width:38px;height:38px;flex:0 0 38px">16:30</div>
+            <div><b>Online enquiry</b><span class="text-muted small">Guests can see the same live availability you see.</span></div>
+          </div>
+          <a class="btn btn-teal mt-4" href="{% url 'dashboard:home' %}">Open the dashboard</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="roles">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="kicker">For every role</span>
+      <h2 class="mt-2">The right access for the right person</h2>
+      <p class="lead-local mx-auto" style="max-width: 720px">Permissions are checked on every page and every API call — not just in the browser.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="role-card card"><div class="card-body">
+          <span class="role-pill">Admin</span>
+          <h3 class="h6 fw-bold mt-3">Whole system</h3>
+          <p class="text-muted small mb-0">Properties, users, reservations, revenue reports and health of the platform.</p>
+        </div></div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="role-card card"><div class="card-body">
+          <span class="role-pill">Owner</span>
+          <h3 class="h6 fw-bold mt-3">Their property</h3>
+          <p class="text-muted small mb-0">Rooms, prices, staff, bookings and payments for their own hotel or homestay only.</p>
+        </div></div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="role-card card"><div class="card-body">
+          <span class="role-pill">Receptionist</span>
+          <h3 class="h6 fw-bold mt-3">Front desk</h3>
+          <p class="text-muted small mb-0">Guests, reservations and payments for the property they are assigned to.</p>
+        </div></div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="role-card card"><div class="card-body">
+          <span class="role-pill">Customer</span>
+          <h3 class="h6 fw-bold mt-3">Guest</h3>
+          <p class="text-muted small mb-0">Search rooms, book dates, cancel, read the confirmation and download an invoice.</p>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="local">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-7">
+        <span class="kicker">Made for Pokhara stays</span>
+        <h2 class="mt-2">Local details, not generic hotel software</h2>
+        <p class="lead-local">Lakeside walk-ins, family rooms and the Dashain rush look different from a standard booking form. PokharaStay is shaped around those days.</p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a class="btn btn-teal" href="{% url 'bookings:search' %}">Search by date</a>
+          <a class="btn btn-outline-secondary" href="{% url 'properties:hotel_list' %}">Browse properties</a>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="stack-card">
+          <div class="stack-row"><div><b>Around Fewa Lake</b><span class="text-muted small">Rooms grouped by property, not dumped into one generic list.</span></div></div>
+          <div class="stack-row"><div><b>Family rooms, properly counted</b><span class="text-muted small">Capacity-aware search for couples, families and groups of six.</span></div></div>
+          <div class="stack-row"><div><b>Peak season, under control</b><span class="text-muted small">Upcoming check-ins and check-outs keep the front desk a step ahead.</span></div></div>
+          <div class="stack-row"><div><b>Local payments, clear records</b><span class="text-muted small">Cash, eSewa and Khalti entries with an invoice ready at check-in.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-panel text-center">
+      <h2>Your next guest is already searching for Pokhara.</h2>
+      <p class="mx-auto" style="max-width: 680px">Give them a real room, a real price and a confirmation they can trust — while you keep the keys to your property.</p>
+      <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
+        <a class="btn btn-saffron btn-lg" href="{% url 'accounts:register' %}">Create an account</a>
+        <a class="btn btn-outline-teal btn-lg" href="{% url 'bookings:search' %}">Search rooms</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer-landing">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-5">
+        <div class="brand-mark text-white"><span class="brand-dot"></span><div>PokharaStay<span>Made for Pokhara</span></div></div>
+        <p class="small mt-3 mb-0">Hotel and homestay reservations around Fewa Lake — simple enough for a family guesthouse, solid enough for a busy Lakeside hotel.</p>
+      </div>
+      <div class="col-md-3">
+        <h3 class="h6 text-white">Explore</h3>
+        <div class="d-grid gap-1 small">
+          <a href="{% url 'properties:hotel_list' %}">Properties</a>
+          <a href="{% url 'bookings:search' %}">Room availability</a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <h3 class="h6 text-white">Account</h3>
+        <div class="d-grid gap-1 small">
+          {% if user.is_authenticated %}
+            <a href="{% url 'dashboard:home' %}">Dashboard</a>
+            <a href="{% url 'accounts:profile' %}">Profile</a>
+          {% else %}
+            <a href="{% url 'accounts:login' %}">Login</a>
+            <a href="{% url 'accounts:register' %}">Register</a>
+            <a href="{% url 'accounts:password_reset' %}">Reset password</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    <hr class="border-secondary mt-4 mb-3">
+    <p class="small mb-0 text-center">PokharaStay · Fewa Lake · Pokhara, Nepal</p>
+    <p class="small mb-0 text-center mt-1">Hero photo: <a href="https://commons.wikimedia.org/wiki/File:Phewa_Lake,_Pokhara,_Nepal.jpg" target="_blank" rel="noopener">Vyacheslav Argenberg</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · cropped and resized.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

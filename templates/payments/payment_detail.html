@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-4">Payment for {{ payment.booking.reference }}</h1>
+<table class="table col-md-6">
+  <tr><th>Amount</th><td>Rs. {{ payment.amount }}</td></tr>
+  <tr><th>Method</th><td>{{ payment.get_method_display }}</td></tr>
+  <tr><th>Status</th><td>{{ payment.get_status_display }}</td></tr>
+  <tr><th>Transaction ID</th><td>{{ payment.transaction_id|default:"—" }}</td></tr>
+  <tr><th>Paid at</th><td>{{ payment.paid_at|default:"—" }}</td></tr>
+  <tr><th>Recorded by</th><td>{{ payment.recorded_by|default:"—" }}</td></tr>
+</table>
+{% endblock %}

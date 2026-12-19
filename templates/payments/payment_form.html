@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-4">Record payment for {{ booking.reference }}</h1>
+<p>Balance: Rs. {{ booking.balance }}</p>
+<form method="post" class="col-md-6">
+  {% csrf_token %}
+  {{ form.as_p }}
+  {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+  <button class="btn btn-primary" type="submit">Save payment</button>
+</form>
+{% endblock %}

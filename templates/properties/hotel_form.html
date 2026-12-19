@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-4">{% if form.instance.pk %}Edit{% else %}Add{% endif %} property</h1>
+<form method="post" enctype="multipart/form-data" class="col-md-8">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn btn-primary" type="submit">Save</button>
+  <a class="btn btn-link" href="{% url 'properties:hotel_list' %}">Cancel</a>
+</form>
+{% endblock %}

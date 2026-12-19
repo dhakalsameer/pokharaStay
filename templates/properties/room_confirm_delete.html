@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3">Delete room {{ room.room_number }}?</h1>
+<form method="post">
+  {% csrf_token %}
+  <button class="btn btn-danger" type="submit">Delete</button>
+  <a class="btn btn-link" href="{% url 'properties:room_list' %}">Cancel</a>
+</form>
+{% endblock %}

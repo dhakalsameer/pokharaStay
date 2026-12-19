@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="no-print mb-3"><button class="btn btn-primary" onclick="window.print()">Print / save as PDF</button>
+<a class="btn btn-link" href="{% url 'bookings:detail' booking.pk %}">Back to booking</a></div>
+<div class="card"><div class="card-body">
+  <h1 class="h3">Booking confirmation</h1>
+  <p class="text-muted">Reference: {{ booking.reference }} · Issued: {{ booking.created_at|date:"Y-m-d" }}</p>
+  <hr>
+  <h2 class="h5">{{ booking.hotel.name }}</h2>
+  <p>{{ booking.hotel.address }}, {{ booking.hotel.city }} · {{ booking.hotel.phone }}</p>
+  <table class="table mt-3">
+    <tr><th>Guest</th><td>{% for guest in guests %}{{ guest.first_name }} {{ guest.last_name }}{% if not forloop.last %}, {% endif %}{% endfor %}</td></tr>
+    <tr><th>Room</th><td>{{ booking.room.room_number }} — {{ booking.room.room_type.name }}</td></tr>
+    <tr><th>Check-in</th><td>{{ booking.check_in }}</td></tr>
+    <tr><th>Check-out</th><td>{{ booking.check_out }}</td></tr>
+    <tr><th>Nights</th><td>{{ booking.nights }}</td></tr>
+    <tr><th>Total amount</th><td>Rs. {{ booking.total_amount }}</td></tr>
+    <tr><th>Status</th><td>{{ booking.get_status_display }}</td></tr>
+  </table>
+  <p class="small text-muted">Please present this confirmation at check-in.</p>
+</div></div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · PokharaStay{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Welcome, {{ user.first_name|default:user.email }}</h1>
+<div class="row mb-4">
+  <div class="col-md-3"><div class="card stat-card"><div class="card-body"><h2 class="h6">Reservations</h2><p class="h4 mb-0">{{ total_reservations }}</p></div></div></div>
+  <div class="col-md-3"><div class="card stat-card"><div class="card-body"><h2 class="h6">Available rooms</h2><p class="h4 mb-0">{{ available_rooms }}</p></div></div></div>
+  <div class="col-md-3"><div class="card stat-card"><div class="card-body"><h2 class="h6">Occupancy (month)</h2><p class="h4 mb-0">{{ occupancy }}%</p></div></div></div>
+  <div class="col-md-3"><div class="card stat-card"><div class="card-body"><h2 class="h6">Revenue</h2><p class="h4 mb-0">Rs. {{ revenue }}</p></div></div></div>
+</div>
+{% if user.is_property_user %}
+<div class="row mb-4">
+  <div class="col-md-6"><div class="card"><div class="card-body">
+    <h2 class="h5">Upcoming check-ins</h2>
+    {% for booking in upcoming_checkins %}<p><a href="{% url 'bookings:detail' booking.pk %}">{{ booking.reference }}</a> — {{ booking.hotel.name }} / {{ booking.room.room_number }} on {{ booking.check_in }}</p>{% empty %}<p class="text-muted">None in the next 7 days.</p>{% endfor %}
+  </div></div></div>
+  <div class="col-md-6"><div class="card"><div class="card-body">
+    <h2 class="h5">Upcoming check-outs</h2>
+    {% for booking in upcoming_checkouts %}<p><a href="{% url 'bookings:detail' booking.pk %}">{{ booking.reference }}</a> — {{ booking.hotel.name }} / {{ booking.room.room_number }} on {{ booking.check_out }}</p>{% empty %}<p class="text-muted">None in the next 7 days.</p>{% endfor %}
+  </div></div></div>
+</div>
+{% endif %}
+<div class="card"><div class="card-body">
+  <h2 class="h5">Recent bookings</h2>
+  {% for booking in recent_bookings %}
+    <p><a href="{% url 'bookings:detail' booking.pk %}">{{ booking.reference }}</a> — {{ booking.hotel.name }} / {{ booking.room.room_number }} · {{ booking.get_status_display }}</p>
+  {% empty %}<p class="text-muted">No bookings yet. <a href="{% url 'bookings:search' %}">Search rooms</a>.</p>{% endfor %}
+</div></div>
+{% endblock %}

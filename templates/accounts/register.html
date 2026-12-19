@@ -1,0 +1,75 @@
+{% extends "accounts/auth_base.html" %}
+{% block title %}Register{% endblock %}
+
+{% block auth_card %}
+<div class="auth-card-heading">
+  <span class="auth-kicker dark">Guest account</span>
+  <h2>Create your account</h2>
+  <p>Search rooms, book dates and keep every confirmation in one place.</p>
+</div>
+
+{% if form.non_field_errors %}
+  <div class="auth-nonfield">
+    {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+  </div>
+{% endif %}
+
+<form method="post" class="auth-form">
+  {% csrf_token %}
+
+  <div class="row g-0">
+    <div class="col-md-6 pe-md-2 auth-field">
+      <label class="form-label" for="{{ form.first_name.id_for_label }}">{{ form.first_name.label }}</label>
+      {{ form.first_name }}
+      {% for error in form.first_name.errors %}<div class="errorlist">{{ error }}</div>{% endfor %}
+    </div>
+    <div class="col-md-6 ps-md-2 auth-field">
+      <label class="form-label" for="{{ form.last_name.id_for_label }}">{{ form.last_name.label }}</label>
+      {{ form.last_name }}
+      {% for error in form.last_name.errors %}<div class="errorlist">{{ error }}</div>{% endfor %}
+    </div>
+  </div>
+
+  <div class="auth-field">
+    <label class="form-label" for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+    {{ form.username }}
+    {% for error in form.username.errors %}<div class="errorlist">{{ error }}</div>{% endfor %}
+  </div>
+
+  <div class="auth-field">
+    <label class="form-label" for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+    {{ form.email }}
+    {% for error in form.email.errors %}<div class="errorlist">{{ error }}</div>{% endfor %}
+  </div>
+
+  <div class="auth-field">
+    <label class="form-label" for="{{ form.phone.id_for_label }}">{{ form.phone.label }}</label>
+    {{ form.phone }}
+    {% for error in form.phone.errors %}<div class="errorlist">{{ error }}</div>{% endfor %}
+  </div>
+
+  <div class="row g-0">
+    <div class="col-md-6 pe-md-2 auth-field">
+      <label class="form-label" for="{{ form.password1.id_for_label }}">{{ form.password1.label }}</label>
+      {{ form.password1 }}
+      <span class="helptext">{{ form.password1.help_text|striptags }}</span>
+      {% for error in form.password1.errors %}<div class="errorlist">{{ error }}</div>{% endfor %}
+    </div>
+    <div class="col-md-6 ps-md-2 auth-field">
+      <label class="form-label" for="{{ form.password2.id_for_label }}">{{ form.password2.label }}</label>
+      {{ form.password2 }}
+      <span class="helptext">{{ form.password2.help_text|striptags }}</span>
+      {% for error in form.password2.errors %}<div class="errorlist">{{ error }}</div>{% endfor %}
+    </div>
+  </div>
+
+  <button class="btn auth-submit w-100" type="submit">Create account</button>
+</form>
+
+<div class="auth-demo">
+  <div class="auth-demo-head"><strong>Registering as a customer</strong><span>role is set automatically</span></div>
+  <p class="small text-muted mb-0 mt-2">Hotel owners and receptionists are added by an admin after their property is set up.</p>
+</div>
+{% endblock %}
+
+{% block auth_foot %}Already have an account? <a href="{% url 'accounts:login' %}">Login</a>{% endblock %}
