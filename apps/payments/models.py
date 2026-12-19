@@ -1,6 +1,9 @@
+from decimal import Decimal
+
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
+from django.db.models import Sum
 from django.utils import timezone
 
 
@@ -43,6 +46,15 @@ class Payment(models.Model):
             self.paid_at = timezone.now()
         if self.amount <= 0:
             raise ValidationError("Amount must be greater than zero")
+        if self.status == self.Status.COMPLETED:
+            completed_total = (
+                Payment.objects.filter(booking=self.booking, status=self.Status.COMPLETED)
+                .exclude(pk=self.pk)
+                .aggregate(total=Sum("amount"))["total"]
+                or Decimal("0")
+            )
+            if completed_total + self.amount > self.booking.total_amount:
+                raise ValidationError("Payment exceeds the booking balance")
 
 
 class Invoice(models.Model):

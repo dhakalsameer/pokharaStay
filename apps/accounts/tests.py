@@ -54,7 +54,7 @@ class AuthPageTests(TestCase):
         self.assertTemplateUsed(response, "accounts/login.html")
         self.assertTemplateUsed(response, "accounts/auth_base.html")
         self.assertContains(response, "Welcome back")
-        self.assertContains(response, "Need demo access?")
+        self.assertNotContains(response, "seed_demo")
         self.assertContains(response, "Fewa Lake")
 
     def test_register_page_uses_styled_auth_layout(self):
@@ -64,5 +64,5 @@ class AuthPageTests(TestCase):
         self.assertTemplateUsed(response, "accounts/register.html")
         self.assertTemplateUsed(response, "accounts/auth_base.html")
         self.assertContains(response, "Create your account")
-        self.assertContains(response, "Registering as a customer")
+        self.assertContains(response, "Creating a guest account")
         self.assertContains(response, "auth-form")

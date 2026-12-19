@@ -151,7 +151,7 @@ def cancel_booking(request, pk):
         cancel_booking_service(booking)
         messages.success(request, f"Booking {booking.reference} cancelled")
     except ValidationError as error:
-        messages.error(request, str(error))
+        messages.error(request, "This booking has already been cancelled or cannot be cancelled.")
     return HttpResponseRedirect(reverse_lazy("bookings:detail", kwargs={"pk": booking.pk}))
 
 

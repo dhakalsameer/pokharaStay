@@ -126,6 +126,38 @@ class ApiTests(TestCase):
         self.assertIn("already booked", str(response.data).lower())
         self.assertEqual(Booking.objects.filter(room=self.room).count(), 1)
 
+    def test_booking_cannot_be_moved_to_another_hotels_room(self):
+        other_owner = User.objects.create_user(
+            email="other-owner@example.com", password=TEST_SECRET, role=Role.OWNER
+        )
+        other_hotel = Hotel.objects.create(
+            owner=other_owner,
+            name="Other Stay",
+            property_type=Hotel.PropertyType.HOTEL,
+            address="Phewa Lake",
+            city="Pokhara",
+        )
+        other_type = RoomType.objects.create(
+            hotel=other_hotel, name="Suite", base_price=9000, capacity=2
+        )
+        other_room = Room.objects.create(
+            hotel=other_hotel, room_type=other_type, room_number="201"
+        )
+        check_in = timezone.localdate() + timedelta(days=5)
+        booking = create_booking(
+            room_id=self.room.pk,
+            check_in=check_in,
+            check_out=check_in + timedelta(days=2),
+            guest=self.customer,
+        )
+        self.client.force_authenticate(self.owner)
+        response = self.client.patch(
+            f"/api/v1/bookings/{booking.pk}/", {"room": other_room.pk}, format="json"
+        )
+        self.assertEqual(response.status_code, 400)
+        booking.refresh_from_db()
+        self.assertEqual(booking.room_id, self.room.pk)
+
     def test_swagger_schema_is_exposed(self):
         response = self.client.get(reverse("schema"))
         self.assertEqual(response.status_code, 200)

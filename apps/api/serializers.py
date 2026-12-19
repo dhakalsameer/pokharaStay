@@ -153,6 +153,8 @@ class BookingSerializer(serializers.ModelSerializer):
             validate_dates(check_in, check_out)
         except DjangoValidationError as error:
             raise serializers.ValidationError(error.messages) from error
+        if self.instance and room and room.hotel_id != self.instance.hotel_id:
+            raise serializers.ValidationError("Room must belong to the booking's hotel")
         if room and check_in and check_out:
             if room.status != Room.Status.AVAILABLE or not room.is_active:
                 raise serializers.ValidationError("This room is not available")
@@ -187,7 +189,10 @@ class BookingSerializer(serializers.ModelSerializer):
 
     def update(self, instance, validated_data):
         validated_data.pop("primary_guest", None)
-        return super().update(instance, validated_data)
+        booking = super().update(instance, validated_data)
+        booking.total_amount = booking.room.price * booking.nights
+        booking.save(update_fields=["total_amount"])
+        return booking
 
 
 class PaymentSerializer(serializers.ModelSerializer):

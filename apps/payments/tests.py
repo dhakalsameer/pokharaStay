@@ -1,5 +1,6 @@
 from datetime import timedelta
 
+from django.core.exceptions import ValidationError
 from django.core.management.utils import get_random_secret_key
 from django.test import TestCase
 from django.urls import reverse
@@ -41,6 +42,16 @@ class PaymentTests(TestCase):
         payment.save()
         self.assertIsNotNone(payment.paid_at)
         self.assertEqual(self.booking.total_paid, 2000)
+
+    def test_completed_payment_cannot_exceed_booking_balance(self):
+        payment = Payment(
+            booking=self.booking,
+            amount=self.booking.total_amount + 1,
+            method=Payment.Method.CASH,
+            status=Payment.Status.COMPLETED,
+        )
+        with self.assertRaises(ValidationError):
+            payment.full_clean()
 
     def test_invoice_is_accessible_to_guest_only(self):
         self.client.force_login(self.customer)

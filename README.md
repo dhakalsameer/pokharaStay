@@ -56,7 +56,7 @@ erDiagram
 git clone <your-repo-url> pokharaStay
 cd pokharaStay
 cp .env.example .env
-# fill SECRET_KEY, database credentials and DATABASE_URL in .env
+# fill SECRET_KEY, ALLOWED_HOSTS, CSRF_TRUSTED_ORIGINS and database credentials in .env
 docker compose up --build
 ```
 
@@ -80,6 +80,10 @@ python manage.py runserver
 Use a standard PostgreSQL connection URL for `DATABASE_URL`. Secrets (secret key, DB URL, allowed hosts, database credentials) come from `.env`, which is gitignored.
 
 Demo accounts created by `seed_demo` use randomly generated sign-in credentials printed once in the terminal. No demo credential value is stored in this repository.
+
+## Environment variables
+
+`.env.example` lists every configurable value. Secrets stay in `.env` (gitignored): `SECRET_KEY`, `POSTGRES_PASSWORD`, `DATABASE_URL` and `EMAIL_HOST_PASSWORD`. Deployment values are also environment-driven: `DEBUG`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `DJANGO_SETTINGS_MODULE`, `SECURE_SSL_REDIRECT`, `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `DEFAULT_FROM_EMAIL`, `POSTGRES_USER` and `POSTGRES_DB`. Set `DEBUG=True` only for local development.
 
 | Role | Email |
 | --- | --- |
