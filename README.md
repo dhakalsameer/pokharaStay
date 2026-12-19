@@ -148,11 +148,3 @@ Hero photo: [Vyacheslav Argenberg](https://commons.wikimedia.org/wiki/File:Phewa
 ## Deployment notes
 
 Set `DJANGO_SETTINGS_MODULE=config.settings.production` and provide `SECRET_KEY`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `DATABASE_URL` and (optionally) SMTP variables. Run `collectstatic` before starting Gunicorn. WhiteNoise serves static files; TLS settings are enabled by default. A managed PostgreSQL instance works with the same `DATABASE_URL` setting.
-
-## Interview talking points
-
-- Custom user model created at project start; roles enforced in views, querysets and API permissions.
-- Object-level scoping: owners only see/edit their hotels; receptionists only bookings of assigned hotels; customers only their own.
-- Derived availability instead of a stale boolean field; row locks and a GiST exclusion constraint for correctness under concurrency.
-- Settings split by environment, secrets in `.env`, Docker for reproducible setup.
-- Tests written alongside features, including a real multi-threaded race-condition test.
